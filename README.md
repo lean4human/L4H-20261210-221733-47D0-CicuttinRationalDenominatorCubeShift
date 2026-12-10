@@ -1,3 +1,25 @@
+# Cicuttin’s denominator conjecture for OEIS A152020
+
+## Original statement
+
+For a rational number $x$, let $\operatorname{den}(x)$ be the positive denominator of $x$ in lowest terms. Define the OEIS A152020 sequence by
+
+$$a(n)=\frac{\operatorname{den}\!\left(\frac{8}{9n^2}\right)}{9}.$$
+
+Prove that for every positive integer $n$,
+
+$$a(n)=\operatorname{den}\!\left(\frac{(n-2)^3}{n^2}\right).$$
+
+## Source or original work
+
+Andres Cicuttin, OEIS A152020, FORMULA, conjecture dated September 19, 2017.
+
+## Definitions and assumptions
+
+The index is an integer $n\ge 1$. Form $n-2$ in the integers before cubing, and interpret the fractions inside $\operatorname{den}$ as rational numbers. In the definition of $a(n)$ the division by $9$ is exact on this index range.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
