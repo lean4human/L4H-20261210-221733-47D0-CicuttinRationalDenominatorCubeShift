@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221733-47D0-CicuttinRationalDenominatorCubeShift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a rational number $x$, let $\\operatorname{den}(x)$ be the positive denominator of $x$ in lowest terms. Define the OEIS A152020 sequence by\n\n$$a(n)=\\frac{\\operatorname{den}\\!\\left(\\frac{8}{9n^2}\\right)}{9}.$$\n\nProve that for every positive integer $n$,\n\n$$a(n)=\\operatorname{den}\\!\\left(\\frac{(n-2)^3}{n^2}\\right).$$",
+          "title": "Cicuttin’s denominator conjecture for OEIS A152020",
+          "value": "The identity expresses every term of the sequence as the reduced denominator of a rational number with a shifted cube numerator. The same greatest common divisor governs the cancellation in both expressions."
+        },
+        "zh": {
+          "statement": "对任意有理数 $x$，记 $\\operatorname{den}(x)$ 为 $x$ 化为最简分数后的正分母。定义 OEIS A152020 数列\n\n$$a(n)=\\frac{\\operatorname{den}\\!\\left(\\frac{8}{9n^2}\\right)}{9}.$$\n\n证明对每个正整数 $n$，都有\n\n$$a(n)=\\operatorname{den}\\!\\left(\\frac{(n-2)^3}{n^2}\\right).$$",
+          "title": "Cicuttin 关于 OEIS A152020 的分母猜想",
+          "value": "该恒等式把数列的每一项表示为一个有理数约分后的分母，其分子为平移后的整数的立方。两种表达式的约分由同一个最大公因数决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andres Cicuttin"
+        ],
+        "locator": "OEIS A152020, FORMULA, conjecture dated September 19, 2017. NAME defines the sequence and OFFSET gives its starting index.",
+        "path": "README.md",
+        "prior_credit": "Paul Curtz contributed the sequence in 2008. Andres Cicuttin proposed the shifted cube formula in 2017. Andrew Howroyd supplied the greatest common divisor formula for the sequence in 2018. TrureTuring proves Cicuttin’s identity for every positive index in Theorem 1.2 of The Rational-Denominator Cube Shift.",
+        "revision": "e164b2c698e1971d89127d266ca03a60c8ec2157",
+        "sha256": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d"
+      },
+      "state": "preparing",
+      "target_digest": "01c3c7890e0269427ad77f3f1e95bbafd2f4d1254d01fcea018b708125a1d18a"
+    }
+  }
 }
