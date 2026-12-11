@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index is one and lies inside the domain. Index zero is outside the sequence and is excluded by the explicit guard.",
+      "clause": "positive-index",
+      "conclusion": "Under the guard, the denominator equality is required at every index from one onward, with no upper bound or residue restriction.",
+      "definitions": "The first component of the OEIS offset specifies one as the first sequence index. The natural-number guard in Lean encodes the same starting index.",
+      "dependencies": "The source domain comes from OEIS OFFSET together with the indexed conjecture. Lean implements this with its natural-number order.",
+      "hypotheses": "The guard is the sole hypothesis on the index. It ensures that its square and nine times its square are strictly positive.",
+      "nonvacuity": "The values one and two both satisfy the guard, so the proposition imposes an equality even at the first two indices.",
+      "quantifiers": "The universal quantifier in Lean ranges over all naturals with the guard at least one, which represents all positive integers in the source.",
+      "scope_and_credit": "The occurrence of this index range in Cicuttin’s conjecture is fixed by the published offset of the sequence contributed by Paul Curtz.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For indices one and two the rational inputs are eight ninths and two ninths respectively. Both have reduced denominator nine.",
+      "clause": "sequence-definition",
+      "conclusion": "The left-hand side of the frozen equality is exactly the OEIS sequence term, with the outer division applied after rational reduction.",
+      "definitions": "The positive reduced denominator of eight divided by nine times the square of the index is computed by Rat.den. Dividing that denominator by nine gives the sequence term.",
+      "dependencies": "The exact quotient uses natural-number division. Upstream expresses the reduced denominator as nine times a natural-valued greatest common divisor quotient.",
+      "hypotheses": "Positivity makes the rational divisor nonzero. The fixed upstream proof records that the reduced denominator is a multiple of nine throughout this range.",
+      "nonvacuity": "At the first valid index the outer division gives one. This agrees with the first term in the OEIS entry.",
+      "quantifiers": "The expanded left-hand expression denotes the sequence term for every index that satisfies the positive-index guard.",
+      "scope_and_credit": "OEIS NAME gives Paul Curtz’s sequence definition. Andrew Howroyd’s later greatest common divisor expression is recorded as prior background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signed shift is negative one at the first index and zero at the second. The quotients are negative one and zero, each with reduced denominator one.",
+      "clause": "arithmetic-conventions",
+      "conclusion": "The right denominator is taken after reducing the quotient of the signed cube and the squared index. The left denominator is reduced before the exact division by nine.",
+      "definitions": "Lean casts the index to the integers before subtracting two and cubing. It then casts to the rationals for the division. Both rational outputs use the canonical denominator.",
+      "dependencies": "Integer subtraction and exponentiation determine the signed numerator. Rational coercion, division and Rat.den determine the reduced denominator.",
+      "hypotheses": "Positive indices make both inner divisions ordinary rational quotients. The guaranteed exact outer division expresses the same sequence term as in the source.",
+      "nonvacuity": "The guarded domain includes the negative-shift and zero-shift examples, and both rational quotients are defined at these indices.",
+      "quantifiers": "The arithmetic conventions apply throughout the guarded range, including the single positive index for which the shift is negative.",
+      "scope_and_credit": "The conventions spell out the ordinary arithmetic of Cicuttin’s source formula. The fixed Blueprint commentary confirms the same placement of the signed shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes the two boundary examples with a negative and a zero cube numerator. At those two indices the sequence term and right denominator are both one.",
+      "clause": "conjectured-identity",
+      "conclusion": "The frozen target states Cicuttin’s positive equality of natural-valued denominators in its original direction. The applicable upstream result proves this equality.",
+      "definitions": "The left side expands the A152020 definition. The right side gives the reduced denominator of the cube of the shifted index over the index squared.",
+      "dependencies": "The exact claim is fixed using OEIS NAME, OFFSET and FORMULA. The fixed Lean result has the same type after unfolding its sequence definition.",
+      "hypotheses": "The conclusion follows under the single positive-index guard. The source and frozen statements have the same domain and raise no additional assumption.",
+      "nonvacuity": "The first two terms of the displayed OEIS sequence and the direct evaluation of the shifted quotients agree, so these valid indices illustrate the claim.",
+      "quantifiers": "The hypothesis to conclusion shape in Lean asserts the equality for each positive index, precisely the scope of the OEIS conjecture.",
+      "scope_and_credit": "The original conjecture is by Andres Cicuttin in 2017. The later complete Lean proof is the result recorded by TrureTuring as Blueprint Theorem 1.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7cc55586e1d2800d92e2510c2049a61e078a5bc625f822d0b0398770a2c0c9e",
+  "repository": "lean4human/L4H-20261210-221733-47D0-CicuttinRationalDenominatorCubeShift",
+  "reviewer_operation": "site-review-_Q1lvT7494OFaSVGT8TaYa7MtVoaY5WaXKYitVjyzG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS A152020 entry supplies the sequence definition at NAME, the full positive index range at OFFSET and the conjectured equality at the FORMULA entry attributed to Andres Cicuttin on September 19, 2017. The four clauses cover the index, sequence definition, signed and rational arithmetic, and full equality. The other OEIS formulas and the Blueprint proof commentary supply background and solution evidence for this single target.",
+  "source_digest": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d",
+  "target_id": "proposition"
+}
