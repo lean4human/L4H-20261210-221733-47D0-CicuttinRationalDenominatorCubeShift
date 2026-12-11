@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index is an integer $n\\ge 1$.",
+      "id": "positive-index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a rational number $x$, let $\\operatorname{den}(x)$ be the positive denominator of $x$ in lowest terms. Define the OEIS A152020 sequence by\n\n$$a(n)=\\frac{\\operatorname{den}\\!\\left(\\frac{8}{9n^2}\\right)}{9}.$$",
+      "id": "sequence-definition",
+      "lean_fragment": "    (((8 : ℚ) / (9 * (n : ℚ) ^ 2)).den) / 9 =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form $n-2$ in the integers before cubing, and interpret the fractions inside $\\operatorname{den}$ as rational numbers. In the definition of $a(n)$ the division by $9$ is exact on this index range.",
+      "id": "arithmetic-conventions",
+      "lean_fragment": "    (((8 : ℚ) / (9 * (n : ℚ) ^ 2)).den) / 9 =\n      (((((n : ℤ) - 2) ^ 3 : ℤ) : ℚ) / (n : ℚ) ^ 2).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$,\n\n$$a(n)=\\operatorname{den}\\!\\left(\\frac{(n-2)^3}{n^2}\\right).$$",
+      "id": "conjectured-identity",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    (((8 : ℚ) / (9 * (n : ℚ) ^ 2)).den) / 9 =\n      (((((n : ℤ) - 2) ^ 3 : ℤ) : ℚ) / (n : ℚ) ^ 2).den",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e164b2c698e1971d89127d266ca03a60c8ec2157",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asserts the equality for every positive integer index. It uses positive reduced denominators and preserves the signed subtraction before taking the cube.",
+      "credit": "Paul Curtz contributed the sequence in 2008. Andres Cicuttin proposed the shifted cube identity in 2017. Andrew Howroyd recorded a greatest common divisor expression for the sequence in 2018. TrureTuring proves the full identity in Theorem 1.2 of The Rational-Denominator Cube Shift.",
+      "motivation": "The conjecture gives a second way to compute every term of the OEIS sequence. Subtract two from the index, cube the difference, divide by the squared index, and take the positive denominator in lowest terms.",
+      "statement": "For a rational number $x$, let $\\operatorname{den}(x)$ be the positive denominator of $x$ in lowest terms. Define the OEIS A152020 sequence by\n\n$$a(n)=\\frac{\\operatorname{den}\\!\\left(\\frac{8}{9n^2}\\right)}{9}.$$\n\nProve that for every positive integer $n$,\n\n$$a(n)=\\operatorname{den}\\!\\left(\\frac{(n-2)^3}{n^2}\\right).$$",
+      "title": "Cicuttin’s denominator conjecture for OEIS A152020"
+    },
+    "zh": {
+      "contribution": "Lean 命题对每个正整数索引断言这一等式。两边采用最简分数的正分母，平移在整数中完成，再取立方并计算有理数商。",
+      "credit": "Paul Curtz 于二〇〇八年提交数列。Andres Cicuttin 于二〇一七年提出立方平移恒等式。Andrew Howroyd 于二〇一八年给出数列的最大公因数表达式。TrureTuring 在《有理数分母的立方平移公式》的定理 1.2 中证明了完整恒等式。",
+      "motivation": "这条猜想给出计算该数列每一项的另一种方法。把索引减二后取立方，再除以索引的平方，所得有理数化为最简分数后的正分母就是对应数列项。",
+      "statement": "对任意有理数 $x$，记 $\\operatorname{den}(x)$ 为 $x$ 化为最简分数后的正分母。定义 OEIS A152020 数列\n\n$$a(n)=\\frac{\\operatorname{den}\\!\\left(\\frac{8}{9n^2}\\right)}{9}.$$\n\n证明对每个正整数 $n$，都有\n\n$$a(n)=\\operatorname{den}\\!\\left(\\frac{(n-2)^3}{n^2}\\right).$$",
+      "title": "Cicuttin 关于 OEIS A152020 的分母猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221733-47D0-CicuttinRationalDenominatorCubeShift",
+  "review_scope": {
+    "boundary_cases": "Index zero falls outside the OEIS offset. At index one the shifted numerator is negative one. At index two the shifted numerator is zero and the canonical reduced denominator is one.",
+    "correspondence": {
+      "conclusion": "The sequence term equals the positive reduced denominator of the rational quotient with the signed shifted cube in its numerator and the square of the index in its denominator.",
+      "correspondence": "A natural number at least one represents each positive integer exactly once. The explicit integer cast precedes the shift and cube, the two quotients are rational, and their denominators and the outer exact quotient are natural-valued.",
+      "definitions": "The natural-valued Rat.den is the positive denominator of a rational in lowest terms. The sequence term is its value for eight over nine times the squared index, divided by nine, and is expanded on the left in Lean.",
+      "hypotheses": "The only input hypothesis is that the integer index is positive. This ensures both inner divisors are nonzero and ensures exactness of the outer quotient, as verified in the fixed proof.",
+      "reviewer": "site-review-_Q1lvT7494OFaSVGT8TaYa7MtVoaY5WaXKYitVjyzG4",
+      "scope": "The frozen target captures the sole conjecture in the OEIS entry for every index in its range. The fixed Blueprint’s Theorem 1.2 proves that same equality over the full range.",
+      "source_statement": "The NAME and OFFSET sections of OEIS A152020 define the sequence from index one. The FORMULA entry dated September 19, 2017 states Cicuttin’s conjectured equality with the reduced denominator of the shifted cube over the squared index."
+    },
+    "dependencies": "The statement uses Mathlib natural numbers, integer and rational casts, powers, rational division, and the canonical rational denominator. Its meaning is fixed by those operations and the source definitions.",
+    "domains": "The index ranges over positive integers, represented by natural numbers at least one. Subtraction and cubing on the right are integer operations, the inner divisions are rational operations, and the equality compares natural numbers.",
+    "nonvacuity": "Indices one and two satisfy the hypothesis. At one the left reduced denominator is nine and the right quotient is negative one. At two the left reduced denominator is nine and the right quotient is zero. Both sides of the equality are one at each index.",
+    "preparer": "site-publication-e164b2c698e1971d89127d266ca03a60c8ec2157",
+    "reviewer": "site-review-_Q1lvT7494OFaSVGT8TaYa7MtVoaY5WaXKYitVjyzG4",
+    "source_sha256": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d",
+    "target_digest": "01c3c7890e0269427ad77f3f1e95bbafd2f4d1254d01fcea018b708125a1d18a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andres Cicuttin"
+    ],
+    "locator": "OEIS A152020, FORMULA, conjecture dated September 19, 2017. NAME defines the sequence and OFFSET gives its starting index.",
+    "path": "README.md",
+    "prior_credit": "Paul Curtz contributed the sequence in 2008. Andres Cicuttin proposed the shifted cube formula in 2017. Andrew Howroyd supplied the greatest common divisor formula for the sequence in 2018. TrureTuring proves Cicuttin’s identity for every positive index in Theorem 1.2 of The Rational-Denominator Cube Shift.",
+    "revision": "e164b2c698e1971d89127d266ca03a60c8ec2157",
+    "sha256": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d"
+  },
+  "source_digest": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d",
+  "sources": {
+    "README.md": {
+      "sha256": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.NatAbs\nimport Mathlib.Tactic\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (((8 : ℚ) / (9 * (n : ℚ) ^ 2)).den) / 9 =\n      (((((n : ℤ) - 2) ^ 3 : ℤ) : ℚ) / (n : ℚ) ^ 2).den\n",
+    "state": "preparing",
+    "target_digest": "01c3c7890e0269427ad77f3f1e95bbafd2f4d1254d01fcea018b708125a1d18a"
+  },
+  "target_id": "proposition"
+}
