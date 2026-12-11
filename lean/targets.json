@@ -24,6 +24,30 @@
           "value": "该恒等式把数列的每一项表示为一个有理数约分后的分母，其分子为平移后的整数的立方。两种表达式的约分由同一个最大公因数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero falls outside the OEIS offset. At index one the shifted numerator is negative one. At index two the shifted numerator is zero and the canonical reduced denominator is one.",
+        "correspondence": {
+          "conclusion": "The sequence term equals the positive reduced denominator of the rational quotient with the signed shifted cube in its numerator and the square of the index in its denominator.",
+          "correspondence": "A natural number at least one represents each positive integer exactly once. The explicit integer cast precedes the shift and cube, the two quotients are rational, and their denominators and the outer exact quotient are natural-valued.",
+          "definitions": "The natural-valued Rat.den is the positive denominator of a rational in lowest terms. The sequence term is its value for eight over nine times the squared index, divided by nine, and is expanded on the left in Lean.",
+          "hypotheses": "The only input hypothesis is that the integer index is positive. This ensures both inner divisors are nonzero and ensures exactness of the outer quotient, as verified in the fixed proof.",
+          "reviewer": "site-review-_Q1lvT7494OFaSVGT8TaYa7MtVoaY5WaXKYitVjyzG4",
+          "scope": "The frozen target captures the sole conjecture in the OEIS entry for every index in its range. The fixed Blueprint’s Theorem 1.2 proves that same equality over the full range.",
+          "source_statement": "The NAME and OFFSET sections of OEIS A152020 define the sequence from index one. The FORMULA entry dated September 19, 2017 states Cicuttin’s conjectured equality with the reduced denominator of the shifted cube over the squared index."
+        },
+        "dependencies": "The statement uses Mathlib natural numbers, integer and rational casts, powers, rational division, and the canonical rational denominator. Its meaning is fixed by those operations and the source definitions.",
+        "domains": "The index ranges over positive integers, represented by natural numbers at least one. Subtraction and cubing on the right are integer operations, the inner divisions are rational operations, and the equality compares natural numbers.",
+        "evidence": {
+          "audit_sha256": "f830ead07ee4d8153143c130cb7c97da64ffa4af404764b266df7e797b5eba83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7cc55586e1d2800d92e2510c2049a61e078a5bc625f822d0b0398770a2c0c9e"
+        },
+        "nonvacuity": "Indices one and two satisfy the hypothesis. At one the left reduced denominator is nine and the right quotient is negative one. At two the left reduced denominator is nine and the right quotient is zero. Both sides of the equality are one at each index.",
+        "preparer": "site-publication-e164b2c698e1971d89127d266ca03a60c8ec2157",
+        "reviewer": "site-review-_Q1lvT7494OFaSVGT8TaYa7MtVoaY5WaXKYitVjyzG4",
+        "source_sha256": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d",
+        "target_digest": "01c3c7890e0269427ad77f3f1e95bbafd2f4d1254d01fcea018b708125a1d18a"
+      },
       "source": {
         "authors": [
           "Andres Cicuttin"
@@ -34,7 +58,7 @@
         "revision": "e164b2c698e1971d89127d266ca03a60c8ec2157",
         "sha256": "9daaf4d7923b26fe6e7fd6f23113aced2deaaa4e6931d9cfcdb8927c6e74d60d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01c3c7890e0269427ad77f3f1e95bbafd2f4d1254d01fcea018b708125a1d18a"
     }
   }
